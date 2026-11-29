@@ -1,6 +1,9 @@
 ---
 name: mygo-motion
 description: Motion in MyGo UI — values, poses, transitions, keyframes, timelines and gestures, and how a test drives them. Use when a change should move — hover or press feedback, rows added, removed, reordered or swiped away, an entrance or exit, numbers or content that change, a spinner or progress loop, drag to move or dismiss, shared-element flights, a choreographed intro, or an animation a test must advance. Static layout is mygo-components; painting pixels is mygo-drawing.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Move it with MyGo
@@ -11,7 +14,7 @@ something moves, and none while the window is out of sight.
 
 Scope: making a change move. Which widget carries the meaning is
 `../mygo-components`; painting beyond widgets is `../mygo-drawing`; build
-and test commands are `../mygo-usage`.
+and test commands are `../mygo-usage` § *Verifying a change*.
 
 ## Where the rest is
 
@@ -22,8 +25,8 @@ and test commands are `../mygo-usage`.
 | `$MYGO/docs/ui/transforms.md` | `Translate`/`Scale`/`Rotate`/`Skew`, 3D, `BackfaceHidden`, coordinate rules |
 | `$MYGO/examples/timeline`, `$MYGO/examples/gallery` (same `MYGO`) | one playhead driving an intro; the Motion page — springs retargeted and thrown, keyframe sequences, shared elements |
 
-Version protocol at `../mygo-usage`: read what you use in the copy
-`go list -m -f '{{.Dir}}'` names.
+Version protocol at `../mygo-usage` § *What this version has*: read what you
+use in the copy `go list -m -f '{{.Dir}}'` names.
 
 ## Reconcile first
 
@@ -117,11 +120,12 @@ snap to their ends; colours and fades still ease; `Loop` keeps spinning,
 as the system's spinners do. A fade or blur that must keep moving under
 it: `NonMotion`. Motion computed by hand reads the preference too.
 
-## Testing
+## Verify
 
-Protocol and `ui.NewTester` at `../mygo-usage`; the two clocks apply in
-full. `tt.Advance(d)` drives animation, keyframe and timeline time; call
-`tt.Frame()` after changing state from outside the view;
+Build and test as `../mygo-usage` § *Verifying a change* says. Protocol and
+`ui.NewTester` at `../mygo-usage` § *Testing a view headless*; the two clocks
+apply in full. `tt.Advance(d)` drives animation, keyframe and timeline time;
+call `tt.Frame()` after changing state from outside the view;
 `tt.FramePending()` is false wherever the view should settle.
 `ui.Recorder` builds the view's frames at the times you name, each
 anew at its own time — the same frames every run — so a video of an

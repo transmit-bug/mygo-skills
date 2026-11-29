@@ -1,6 +1,9 @@
 ---
 name: mygo-web
 description: Web frontends of a MyGo app — how pages load (dev server, embedded dist, custom protocols), the trust model for who may call Go, bound services with channels and typed events, the generated TypeScript client and mygo-runtime, and the plugin calls pages make (the plugins themselves are mygo-plugins). Use when a window shows a web page, the frontend must call Go or receive events from it, or a page's calls, events, channels or generated client need work. Native UI windows are mygo-components and mygo-usage; desktop services are mygo-desktop.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Web frontends
@@ -24,9 +27,9 @@ Scope: pages and what serves them.
 
 ## Resolve the version, then read the section
 
-Protocol at `../mygo-usage`: read the section you are about to use in the
-copy `go list -m -f '{{.Dir}}'` names, prose included. Done when every
-option you pass exists in that copy.
+Protocol at `../mygo-usage` § *What this version has*: read the section you
+are about to use in the copy `go list -m -f '{{.Dir}}'` names, prose
+included. Done when every option you pass exists in that copy.
 
 ## Need → API, and the rule that bites
 
@@ -71,8 +74,8 @@ through `mygo-runtime` as a peer dependency.
 
 ## Verify
 
-Build and test as `../mygo-usage` says. The generated client is checked by
-compiling it: keep the frontend's typecheck in the loop. The tester cannot
+Build and test as `../mygo-usage` § *Verifying a change* says. The generated
+client is checked by compiling it: keep the frontend's typecheck in the loop. The tester cannot
 answer for the browser side — a page's rendering, real navigation, custom
 protocol behaviour, Linux media: drive those by hand or through the
 automation plugin.

@@ -1,6 +1,9 @@
 ---
 name: mygo-mobile
 description: MyGo apps on phones and tablets — the same Go on iOS and Android, native UI drawn by Metal or OpenGL ES, pages in the system web view; developing on a simulator, emulator or device with mygo dev, signing and publishing .ipa/.apk/.aab to App Store Connect and Google Play, the system's tabs and pushed stacks, fingers and the keyboard, the ui/mobile widget kit, device APIs and the device plugins (maps, location, camera, biometrics, push, purchases), and native code in Swift and Kotlin. Use when the app targets iOS or Android, builds for a store, uses a phone idiom — bottom sheet, swipe row, wheels, pull to refresh — reads a device API or plugin, or writes platform code for a phone.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # MyGo on phones
@@ -19,7 +22,7 @@ services stay `../mygo-desktop`, minus what phones lack, below.
 | `$MYGO/docs/mobile/`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | these pages in full: `README.md` (devices, dev loop, behaviour), `building.md` (signing, publishing, links, icons), `interface.md` (tabs, fingers, text, kit), `plugins.md` (device APIs, plugins, native code) |
 | `$MYGO/docs/native-modules.md` | Go interfaces implemented in Swift and Kotlin — the deep half of device code |
 | `../mygo-plugins/SKILL.md` | the registration-frame rules a plugin's Go half follows |
-| `../mygo-usage/SKILL.md` | build/test commands, the version protocol, the two clocks in tests |
+| `../mygo-usage/SKILL.md` § *Verifying a change*, § *Testing a view headless*, § *What this version has* | build/test commands, the two clocks in tests, the version protocol |
 
 ## Build, run, publish
 
@@ -182,7 +185,8 @@ development build.
 
 ## Verify
 
-Build and test as `../mygo-usage` says. The tester proves views, fingers
+Build and test as `../mygo-usage` § *Verifying a change* says. The tester
+proves views, fingers
 and text; it does not prove store signing, a real device's permissions
 prompt, or the stores' review rules — report those as unverified for a
 human with the credentials. Done when: `mygo build` for each target

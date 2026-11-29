@@ -1,6 +1,9 @@
 ---
 name: mygo-usage
-description: How a native MyGo app is put together, and how a change to one is built and verified — on the desktop or on iOS and Android. Use when wiring a window or a view, deciding where state, identity and threads belong, writing or fixing a ui.NewTester headless test, building or running the app on a phone, or checking a MyGo UI change before handoff. Framework-level the project keeps its own package layout, harness names, sizes and commands.
+description: How a native MyGo app is put together, and how a change to one is built and verified — on the desktop or on iOS and Android. Use when wiring a window or a view, deciding where state, identity and threads belong, writing or fixing a ui.NewTester headless test, building or running the app on a phone, or checking a MyGo UI change before handoff; also when the app moves to a newer MyGo release. Framework-level the project keeps its own package layout, harness names, sizes and commands.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Using MyGo
@@ -17,16 +20,17 @@ touches.
 
 | Material | Reached for |
 |---|---|
+| `.agents/skills/mygo-maintenance/SKILL.md` in the project, installed by `mygo init` and refreshed by `mygo install-skills` | the CLI's own guidance at the version the app runs: lifetime, identity, focus handles, input and actions, threading, testing. Where it and this skill overlap it is the copy that upgrades with the module — read it first when the two disagree. |
 | `../mygo-components/SKILL.md` | which widget carries the meaning, layout, feedback, the official inventory |
 | `../mygo-desktop/SKILL.md` | dialogs, notifications, menus, tray, global shortcuts, secrets, watching files, dark mode, power, network, documents, launchers, lifecycle beyond `Run` |
 | `../mygo-web/SKILL.md` | web pages: bindings, the generated client, trust, custom protocols |
 | `../mygo-plugins/SKILL.md` | the official plugins — fetch, websocket, sqlite, watch, and the all-Go packages — and writing one |
 | `../mygo-motion/SKILL.md` | making a change move: transitions, springs, keyframes, timelines, gestures, animation testing |
 | `../mygo-drawing/SKILL.md` | custom painting: `Draw`/`Painter`, canvases, shaders, shaped text, paint cost |
-| `../mygo-mobile/SKILL.md` | phones and tablets: the dev loop, store builds, the system's tabs and stacks, the phone kit, device APIs and plugins |
+| `../mygo-mobile/SKILL.md` § *Build, run, publish*, § *Interface* | phones and tablets: the dev loop, store builds, the system's tabs and stacks, the phone kit, device APIs and plugins |
 | the app's `AGENTS.md`, and the docs it names | its package layout, its environment/harness types, its sizes, its commands |
 | `$MYGO/docs/windows.md` and `$MYGO/docs/ui/windows.md`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | windows beyond the first: `NewWindow`, `WindowOptions` (`StateKey`, `Parent`, `Modal`, `Hidden`), remembered bounds (`App.ClearWindowStates` resets), `SetInputRegion` (clicks only on parts of the window), flyouts, panels |
-| `$MYGO/docs/ui/` (same `MYGO`) | the UI prose: `views.md`, `layout.md`, `testing.md`, `windows.md`, `browsers.md` (the same native UI as a web page), `accessibility.md`, `performance.md`, catalogue `README.md` |
+| `$MYGO/docs/ui/` (same `MYGO`) | the UI prose: `views.md` (frames and build passes), `input.md` (pointer, keyboard, focus, text input — every event a handler sees), `layout.md`, `testing.md`, `windows.md`, `browsers.md` (the same native UI as a web page), `accessibility.md`, `performance.md`, catalogue `README.md` |
 | `$MYGO/docs/mobile/` (same `MYGO`) | building for iOS or Android — the CLI targets, signing and store publishing, tabs and pushed windows, fingers and touch, device APIs (haptics, share, battery), the device plugins (maps, location, camera, biometrics, push, purchases), native code of your own |
 | `$MYGO/docs/` (same `MYGO`) | the non-UI prose: `getting-started.md`, `windows.md`, `app.md`, `menus.md`, `documents.md` (document-based apps), `i18n.md` (ICU catalogs, typed strings), `native.md`, `native-modules.md` (Go interfaces in Swift, Rust or Zig; experimental), `data-transfer.md` (clipboard and drag payloads), `audio.md`, `launchers.md` (Spotlight-style apps), `frontend.md`, `bindings.md`, `plugins.md` and `plugins/` (the official plugins), `updates.md` (auto-update via `mygo.Updater`), `distribution.md` (packaging, signing, installers), `github-actions.md` (release CI), `configuration.md`, `cli.md`, `architecture.md` (how MyGo works inside) |
 
@@ -64,7 +68,7 @@ What the newest release (v0.10.0) has that an older copy lacks: **iOS
 and Android** — the same Go, bound services and events, native UI drawn
 by Metal or OpenGL ES, pages in the system's web view, `mygo dev
 -platform ios|android`, signed `.ipa`/`.apk`/`.aab` builds
-(`docs/mobile/`); the `ui/mobile` widget kit; network images
+(`$MYGO/docs/mobile/`); the `ui/mobile` widget kit; network images
 (`netimage.Image(c, url)` with `Preload` and its cache); golden-image
 tests (`golden.Match(t, tt, path)`, `MYGO_UPDATE_GOLDEN=1` writes);
 `ui.Recorder`, which builds a view's frames at named times without a
@@ -214,8 +218,8 @@ CGO_ENABLED=0 go test ./...   # the shipped build must not need cgo
 go tool mygo vet .            # where go.mod has the tool directive
 go run .                      # the real frame, GPU and all
 go tool mygo dev -background  # the real app, taking no focus
-go tool mygo dev -web         # the same UI in a browser tab; docs/ui/browsers.md
-go tool mygo dev -platform ios  # or -platform android: a simulator, emulator or device; docs/mobile/
+go tool mygo dev -web         # the same UI in a browser tab; $MYGO/docs/ui/browsers.md
+go tool mygo dev -platform ios  # or -platform android: a simulator, emulator or device; $MYGO/docs/mobile/
 
 # Driving the built app from outside, as a screen reader does:
 go install github.com/egoist/mygo/plugins/automation/cmd/mygo-automation

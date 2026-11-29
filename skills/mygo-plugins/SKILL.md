@@ -1,6 +1,9 @@
 ---
 name: mygo-plugins
 description: MyGo's official plugins — fetch, WebSocket, sqlite and watch for web pages, and updater, terminal, glass, game, loading, sfsymbols, permissionflow, render, automation as all-Go packages — and writing a plugin. Use when a page needs CORS-free HTTP, a WebSocket with handshake headers, a local database without cgo or file watches; when native UI needs a terminal view, Liquid Glass, a game loop or gamepads, loading indicators, SF Symbols, the system's permissions, an update window, videos of the UI, or another process such as an agent drives the app; or a Go feature should reach pages as a plugin.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Plugins
@@ -12,7 +15,7 @@ Go code, with nothing to register or install. Each plugin's page
 `$MYGO/docs/plugins/<name>.md`, where `MYGO=$(go list -m -f '{{.Dir}}'
 github.com/egoist/mygo)`, lists its options and per-platform notes: read
 the one you are about to register or `New` (version protocol at
-`../mygo-usage`).
+`../mygo-usage` § *What this version has*).
 
 ## Where the rest is
 
@@ -66,8 +69,9 @@ cross to JavaScript, so mistakes show before the first window.
 
 ## Verify
 
-Build and test as `../mygo-usage` says. A web plugin's npm half is checked
-by the frontend typecheck against the regenerated client (`../mygo-web`);
+Build and test as `../mygo-usage` § *Verifying a change* says. A web plugin's
+npm half is checked by the frontend typecheck against the regenerated client
+(`../mygo-web`);
 the tester cannot answer the browser side — drive it by hand or through
 the automation plugin. The all-Go plugins verify as their domain skills
 say: the widgets, motion and drawing skills for view material, the desktop

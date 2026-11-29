@@ -1,6 +1,9 @@
 ---
 name: mygo-desktop
-description: Desktop services of a MyGo app that reach outside the window — dialogs, notifications, clipboard, shell, displays, theme and accent, power, network status and proxies, secrets, watching files, global shortcuts, menus and tray icons, sound and the media session, the system's permissions (Accessibility, the microphone), released updates, document-based apps, launcher apps, and app lifecycle beyond Run. Use when the app must reach the operating system — ask the user for a file or an answer, notify, store a token, follow dark mode, register a shortcut or menu, put an icon in the tray, ask for Accessibility or the microphone, react to a second instance or an opened file, or the app is document-based or a launcher. Widgets inside the window are mygo-components.
+description: Desktop services of a MyGo app that reach outside the window — dialogs, notifications, clipboard, shell, displays, theme and accent, power, network status and proxies, secrets, watching files, global shortcuts, menus and tray icons, sound and the media session, the system's permissions (Accessibility, the microphone), released updates, document-based apps, launcher apps, and app lifecycle beyond Run. Use when the app must reach the operating system — ask the user for a file or an answer, notify, store a token, follow dark mode, register a shortcut or menu, put an icon in the tray, ask for Accessibility or the microphone, react to a second instance or an opened file, or the app is document-based or a launcher. It also covers shipping: building, signing, notarizing, packaging an installer and publishing a release.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Desktop services
@@ -13,7 +16,8 @@ skill routes a need to its service and carries the rules that bite; the API
 surface stays in the module docs, and the version protocol below is what
 keeps this file true across MyGo releases.
 
-Scope: services outside the window; widgets inside it are `../mygo-components`.
+Scope: services outside the window, and the build that ships it; widgets
+inside it are `../mygo-components`.
 
 ## Where the rest is
 
@@ -31,10 +35,10 @@ Scope: services outside the window; widgets inside it are `../mygo-components`.
 
 ## Resolve the version, then read the section
 
-Protocol at `../mygo-usage`: read the section of each service you are about
-to call in the copy `go list -m -f '{{.Dir}}'` names, prose included — the
-per-platform notes state behaviour you would otherwise guess at. Done when
-every option you pass exists in that copy.
+Protocol at `../mygo-usage` § *What this version has*: read the section of
+each service you are about to call in the copy `go list -m -f '{{.Dir}}'`
+names, prose included — the per-platform notes state behaviour you would
+otherwise guess at. Done when every option you pass exists in that copy.
 
 ## Need → service, and the rule that bites
 
@@ -85,14 +89,46 @@ every option you pass exists in that copy.
   there is synchronous, no dialogs, no goroutines to wait for. Linux hears
   no session end: shutdown arrives as `SIGTERM`, which quits cancelably.
 
+## Ship it
+
+`go tool mygo build` in a native-UI app (`bun run build` with a web
+frontend) compiles for production and packages into `build/<os>-<arch>/`.
+`-platform` takes `GOOS/GOARCH` targets, `darwin/universal` combining both
+Macs; MyGo needs no cgo, so any machine builds every target:
+
+```sh
+go tool mygo build -platform darwin/universal,windows/amd64,linux/amd64
+```
+
+What lands: an app bundle and a disk image on macOS, an executable and an
+NSIS installer on Windows, and on Linux an executable, a desktop entry, an
+archive with its install script, `.deb`, `.rpm` and a PKGBUILD. Name,
+identifier, icon, version and extra resources are the mygo config's,
+`resources` included.
+
+The trap: a macOS app is **ad hoc signed** by default and Gatekeeper blocks
+it everywhere but the machine that built it. Shipping means a Developer ID
+and notarization (`macos.signingIdentity`, `macos.notarize`). `-upload`
+puts the artifacts on a GitHub release (created as a draft) or an S3
+bucket, update archives with them when `updates` is configured; build each
+platform in CI, where macOS runners sign and notarize and the secrets are
+`MYGO_WINDOWS_CERTIFICATE_PASSWORD`, `MYGO_UPDATER_PRIVATE_KEY` and the
+notary keychain.
+
+Details: `$MYGO/docs/distribution.md`, and `$MYGO/docs/github-actions.md`
+for the workflow. Done when: `mygo build` succeeded for every platform the
+app ships, and anything that would reach users unsigned or unnotarized is
+fixed or named in the handoff.
+
 ## Verify
 
-Build and test as `../mygo-usage` says. The tester covers this skill's
-surface where it reaches the window: `tt.Clipboard`, `tt.Announcements`,
-`tt.OpenedURLs`, `tt.Menu`/`tt.ChooseMenuItem`, `tt.SetDark`,
-`tt.SetPreferences`, `tt.SetLocale`, `tt.SetDirection`. It cannot answer a
-native dialog, deliver a real notification, touch the system keyring or the
-desktop's proxy settings: drive those by hand on the real platform.
+Build and test as `../mygo-usage` § *Verifying a change* says. The tester
+covers this skill's surface where it reaches the window: `tt.Clipboard`,
+`tt.Announcements`, `tt.OpenedURLs`, `tt.Menu`/`tt.ChooseMenuItem`,
+`tt.SetDark`, `tt.SetPreferences`, `tt.SetLocale`, `tt.SetDirection`. It
+cannot answer a native dialog, deliver a real notification, touch the
+system keyring or the desktop's proxy settings: drive those by hand on the
+real platform.
 
 Done when: every service option you passed exists in the copy go.mod
 resolves to, and each of those tester-blind paths is named in the handoff

@@ -1,6 +1,9 @@
 ---
 name: mygo-drawing
 description: Custom painting in MyGo UI — the Draw/DrawOver painter, paths, gradients, sprite regions, offscreen canvases, shader effects and shaped text, with the cost rules that keep drawing cheap. Use when pixels go beyond what widgets, ui/chart and SVG icons compose — a custom control's face, a waveform or instrument no chart covers, sprite sheets or contact sheets, glow, blur or distortion effects, a panning and zooming map or diagram, text laid out cell by cell or paged, or a frame-cost pass. Widget choice is mygo-components; animation is mygo-motion.
+license: MIT
+metadata:
+  mygo: "0.10.0"
 ---
 
 # Draw it yourself
@@ -13,7 +16,7 @@ of it: **draw-only** — MyGo may call a `Draw` more than once a frame, so a
 
 Scope: pixels beyond widgets. Which widget carries the meaning is
 `../mygo-components`; animating values is `../mygo-motion`; build and test
-commands are `../mygo-usage`.
+commands are `../mygo-usage` § *Verifying a change*.
 
 ## Where the rest is
 
@@ -27,8 +30,8 @@ commands are `../mygo-usage`.
 | `$MYGO/examples/chart-streaming`, `piano`, `effort-slider`, `blackhole` (same `MYGO`) | the tiers live: live data, a custom control, a shader pass |
 | `$MYGO/docs/plugins/render.md` (same `MYGO`) | videos of the UI without a window or an app: a `render.Composition`'s view builds each frame from the frame number, `render.Video` encodes it on the GPU, CPU where none runs |
 
-Version protocol at `../mygo-usage`: read what you use in the copy
-`go list -m -f '{{.Dir}}'` names.
+Version protocol at `../mygo-usage` § *What this version has*: read what you
+use in the copy `go list -m -f '{{.Dir}}'` names.
 
 ## Reconcile in pixels
 
@@ -110,7 +113,7 @@ it; clicks, focus and accessibility stay where the element is.
 
 ## Verify
 
-Build and test as `../mygo-usage` says; `tt.Image()` catches drawing that
+Build and test as `../mygo-usage` § *Verifying a change* says; `tt.Image()` catches drawing that
 parses but never renders, and a minimum-size pass catches a drawing that
 only looks right at one size. `MYGO_FRAME_STATS=1` logs every frame over
 8 ms with its build/layout/paint/present split.
