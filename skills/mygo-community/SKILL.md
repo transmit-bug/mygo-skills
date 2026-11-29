@@ -1,6 +1,6 @@
 ---
 name: mygo-community
-description: Third-party component libraries for MyGo native UI — which design systems the community builds on top of ui, what look each brings, and how to tell whether one still compiles at the MyGo version an app pins. Use when a project weighs a component library or a design system over ui's own widgets, asks what ecosystem exists, or a screen's look must come from one (Lobe, Nuxt, Tailwind, gothic, pixel-art). Widget choice stays mygo-components: a library changes the look, not the structure.
+description: "Third-party component libraries for MyGo native UI — which design systems the community builds on top of ui, what look each brings, and how to tell whether one still compiles at the MyGo version an app pins. Use when a project weighs a component library or a design system over ui's own widgets, asks what ecosystem exists, or a screen's look must come from one (Lobe, Nuxt, Tailwind, gothic, pixel-art). Widget choice stays mygo-components: a library changes the look, not the structure."
 license: MIT
 metadata:
   mygo: "0.10.0"
