@@ -19,7 +19,7 @@ every piece of this: its view calls Go directly.
 
 | Material | Reached for |
 |---|---|
-| `$MYGO/docs/bindings.md`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | bound services, the types table, errors, events, channels and sources, canceling, middleware, the generated client, who may call, `Page.Eval` |
+| `$MYGO/docs/bindings.md` (`$MYGO` as `../mygo-usage/SKILL.md` defines it) | bound services, the types table, errors, events, channels and sources, canceling, middleware, the generated client, who may call, `Page.Eval` |
 | `$MYGO/docs/frontend.md` | how pages load, custom protocols, trust and untrusted pages, `mygo-runtime`, custom title bars and page-driven window controls, links, downloads |
 | `$MYGO/docs/windows.md#pages`, `$MYGO/docs/app.md#sessions` | page options and the user's zoom, permissions, downloads, navigation; cookies and browsing data |
 | `$MYGO/docs/i18n.md` | ICU catalogs in Go and in pages |
@@ -27,7 +27,7 @@ every piece of this: its view calls Go directly.
 
 ## Resolve the version, then read the section
 
-Protocol at `../mygo-usage` § *What this version has*: read the section you
+Protocol at `../mygo-usage/SKILL.md` § *What this version has*: read the section you
 are about to use in the copy `go list -m -f '{{.Dir}}'` names, prose
 included. Done when every option you pass exists in that copy.
 
@@ -80,7 +80,7 @@ generated client. The plugins themselves, and writing one, are
 
 ## Verify
 
-Build and test as `../mygo-usage` § *Verifying a change* says. The generated
+Build and test as `../mygo-usage/SKILL.md` § *Verifying a change* says. The generated
 client is checked by compiling it: keep the frontend's typecheck in the loop. The tester cannot
 answer for the browser side — a page's rendering, real navigation, custom
 protocol behaviour, Linux media, `ZoomControl`, `CapturePage` while a window

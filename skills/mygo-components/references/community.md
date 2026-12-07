@@ -1,34 +1,28 @@
----
-name: mygo-community
-description: "Third-party component libraries for MyGo native UI — which design systems the community builds on top of ui, what look each brings, and how to tell whether one still compiles at the MyGo version an app pins. Use when a project weighs a component library or a design system over ui's own widgets, asks what ecosystem exists, or a screen's look must come from one (Lobe, Nuxt, Tailwind, gothic, pixel-art). Widget choice stays mygo-components: a library changes the look, not the structure."
-license: MIT
-metadata:
-  mygo: "0.10.0"
----
-
 # Community libraries
 
+Part of `mygo-components`: widget choice and structure stay in `../SKILL.md`.
+This reference covers the third-party libraries that wrap `ui` in a design
+language of their own.
+
 MyGo ships one widget set, `ui`; the libraries below are third-party Go
-modules that wrap it in a design language of their own. Adopting one is a
-project decision made once: after it, the library's components are the
-project's widget layer, and `../mygo-components` still decides structure —
-reconcile the need against `ui` first, then take the library's version of
-that widget.
+modules that wrap it. Adopting one is a project decision made once: after
+it, the library's components are the project's widget layer, and
+`../SKILL.md` still decides structure — reconcile the need against `ui`
+first, then take the library's version of that widget.
 
 ## Probe the pin first
 
-Each library pins its own MyGo in `go.mod`, and they lag the current
-release by years' worth of versions — one lists v0.4.8 where the framework
-is at v0.10.0, and a library written before the checked-element change does
-not compile after it. A README's `go get` line is not a build:
+Each library pins its own MyGo in `go.mod`, often older than the app's.
+The probe below decides whether it still compiles; a README's `go get`
+line is not a build:
 
 ```bash
 go list -m -f '{{.Version}}' github.com/egoist/mygo   # what the app compiles
 go get github.com/<module>/...@latest && go build ./...
 ```
 
-Done when: the library's `go.mod` names a MyGo close to the app's, and
-`go build` passes inside the app's own module.
+Done when: `go build` passes inside the app's own module with the app's
+pin, and the library's MyGo version is recorded.
 
 ## The libraries
 
@@ -53,7 +47,7 @@ canonical repo of the table.
 
 A design system earns its dependency when the app's look is that language
 throughout. For one screen, or one widget that `ui` lacks, a small wrapper
-costs less (`../mygo-components`, step 4) — and a library pinned far behind
+costs less (`../SKILL.md`, step 4) — and a library pinned far behind
 the framework is a dependency to watch, never a reason to hold the app back.
 
 Done when: the probe passed, the library's components and a plain `ui`

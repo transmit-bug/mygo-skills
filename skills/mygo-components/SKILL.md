@@ -1,6 +1,6 @@
 ---
 name: mygo-components
-description: Choose MyGo's own widget before hand-rolling layout. Use for a new screen, table, form, navigation, feedback, status, empty state or split pane, a style or theme pass, or when a screen seems to need a widget MyGo lacks. Reconcile each need against the 1.0 inventory and record the verdict.
+description: Choose MyGo's own widget before hand-rolling layout. Use for a new screen, table, form, navigation, feedback, status, empty state or split pane, a style or theme pass, a third-party component library or design system, or when a screen seems to need a widget MyGo lacks. Reconcile each need against the 1.0 inventory and record the verdict.
 license: MIT
 metadata:
   mygo: "1.0.0-beta.4"
@@ -40,8 +40,8 @@ a plain `if` or `for` in the view body runs once, as the view does.
 
 Scope: widget choice, layout skeletons, visual consistency, accessibility that
 comes from using the real widget; product design is the project's, and a
-third-party design system is `../mygo-community`. Making a
-change move is `../mygo-motion`; painting beyond widgets is `../mygo-drawing`.
+third-party design system is `references/community.md`. Making a
+change move is `../mygo-motion/SKILL.md`; painting beyond widgets is `../mygo-drawing/SKILL.md`.
 
 The whole skill is one move: **reconcile**. Name the need, put it against the
 official inventory, and record which side wins.
@@ -52,26 +52,27 @@ official inventory, and record which side wins.
 |---|---|
 | `references/sections.md` | the catalogue's 13 sections, in its order: one row per need — the widget, the tell it retires, and its page |
 | `references/guides.md` | once the widget is chosen: how it should look, move and be announced — theme, text, transforms, drag, routing, direction, language, roles, the inspector |
-| `$MYGO/docs/ui/README.md`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | the catalogue itself, as the newest release documents it |
+| `references/community.md` | a third-party component library or design system: onevra, Lobe MyGo and the looks around them, and the version probe before adopting one |
+| `$MYGO/docs/ui/README.md` (`$MYGO` as `../mygo-usage/SKILL.md` defines it) | the catalogue itself, as the newest release documents it |
 
 On phones (iOS and Android) the same inventory runs; the idioms the
 desktop lacks — the `ui/mobile` kit, the system's tabs and pushed stacks,
-fingers and the wheels — are catalogued by `../mygo-mobile`. Reconcile a
+fingers and the wheels — are catalogued by `../mygo-mobile/SKILL.md`. Reconcile a
 phone screen here first: the kit's widgets retire the same tells.
 
 ## Reconcile, before the first line of layout
 
-1. **Resolve the source, newest first.** Version protocol at `../mygo-usage` §
+1. **Resolve the source, newest first.** Version protocol at `../mygo-usage/SKILL.md` §
    *What this version has*: the copy `go list -m -f '{{.Dir}}'
    github.com/egoist/mygo` names is what compiles and may **lag** the site; a
    widget the site has and the module lacks is an upgrade, not a wrapper —
    upgrade the module, then re-read these tables. The newest release is the
    1.0 `ui`, retained and signal-based. Read the module's copy for what
    compiles: the catalogue is
-   `$MYGO/docs/ui/README.md`, the constructors are
-   `grep -rhE '^func [A-Z][A-Za-z0-9_]*[\[(]' --include='*.go' --exclude='*_test.go' $MYGO/ui | sed -E 's/func ([A-Za-z0-9_]+)[\[(].*/\1/' | sort -u`
-   (every package-level constructor: generics and hand-written ones, tests left
-   out). Read the docs' prose, not only the signature: the same page states the
+   `$MYGO/docs/ui/README.md`, the constructors are `names "$MYGO"` (defined
+   under *Verify*; every package-level constructor, package-qualified,
+   generics and hand-written ones, tests left out). Read the docs' prose, not
+   only the signature: the same page states the
    keyboard, focus and assistive-technology behaviour you would otherwise
    rebuild. The migration guide for a pre-1.0 copy is
    `$MYGO/docs/ui/migration.md`.
@@ -147,7 +148,7 @@ phone screen here first: the kit's widgets retire the same tells.
 
 ## Verify
 
-Build and test as `../mygo-usage` § *Verifying a change* says, with a
+Build and test as `../mygo-usage/SKILL.md` § *Verifying a change* says, with a
 `ui.NewTester` test for the interactions you touched. This skill adds its own
 checks.
 
@@ -157,15 +158,19 @@ columns name exists under `"$MYGO"/docs/ui/`. Then ask what the newest release
 has, since the map follows the site and the app may lag it:
 
 ```bash
-names() { grep -rhE '^func [A-Z][A-Za-z0-9_]*[\[(]' --include='*.go' --exclude='*_test.go' "$1/ui" | sed -E 's/func ([A-Za-z0-9_]+)[\[(].*/\1/' | sort -u; }
+names() {
+	grep -rE '^func [A-Z][A-Za-z0-9_]*[\[(]' --include='*.go' --exclude='*_test.go' "$1/ui" |
+		sed -E 's#^.*/ui/(.*)/[^/]+\.go:func ([A-Za-z0-9_]+).*#ui/\1.\2#; t; s#^.*/ui/[^/]+\.go:func ([A-Za-z0-9_]+).*#ui.\1#' |
+		sort -u
+}
 V=$(go list -m -versions github.com/egoist/mygo | tr ' ' '\n' | tail -1)
 go mod download github.com/egoist/mygo@$V && NEW=$(go env GOMODCACHE)/github.com/egoist/mygo@$V
 diff <(ls "$MYGO"/docs/ui) <(ls "$NEW"/docs/ui)   # catalogue pages added since
 diff <(names "$MYGO") <(names "$NEW")              # constructors added since
 ```
 
-A name there that the module go.mod requires lacks is an upgrade, not a
-wrapper — step 1 says how. The tester's full surface is
+A name there that the module `go.mod` requires is missing is an upgrade,
+not a wrapper — step 1 says how. The tester's full surface is
 `"$MYGO"/docs/ui/testing.md`, wider than the calls a change usually needs:
 `tt.SetLocale`, `tt.SetRegion`, `tt.SetDirection`, `tt.SetDark`, `tt.Advance`
 for anything timed, `tt.AccessByRole` for what assistive technology reads.

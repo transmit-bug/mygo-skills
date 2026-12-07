@@ -17,22 +17,22 @@ only paints: write no state, start no work. Read what it shows with
 that changes.
 
 Scope: pixels beyond widgets. Which widget carries the meaning is
-`../mygo-components`; animating values is `../mygo-motion`; build and test
-commands are `../mygo-usage` § *Verifying a change*.
+`../mygo-components/SKILL.md`; animating values is `../mygo-motion/SKILL.md`; build and test
+commands are `../mygo-usage/SKILL.md` § *Verifying a change*.
 
 ## Where the rest is
 
 | Material | Reached for |
 |---|---|
-| `$MYGO/docs/ui/drawing.md`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | the painter, paths, bitmaps, canvases, shaped text, draw-driven animation |
+| `$MYGO/docs/ui/drawing.md` (`$MYGO` as `../mygo-usage/SKILL.md` defines it) | the painter, paths, bitmaps, canvases, shaped text, draw-driven animation |
 | `$MYGO/docs/ui/shaders.md` | Go-syntax shaders, element effects, instances, the backdrop |
 | `$MYGO/docs/ui/rendering.md` | GPU/CPU backends, `MYGO_GPU`, `MYGO_FRAME_STATS`, frame pacing |
 | `$MYGO/docs/ui/performance.md` | steady-frame costs and `Tester.Stats` counts |
 | `$MYGO/docs/ui/text-input-client.md` | `ShapeText`/`ShapeRichText` retained geometry |
-| `$MYGO/examples/chart-streaming`, `piano`, `effort-slider`, `blackhole`, `wind` (same `MYGO`) | the tiers live: live data, a custom control, shader passes and canvases as shader inputs |
-| `$MYGO/docs/plugins/render.md` (same `MYGO`) | videos of the UI without a window: a `render.Composition`'s `View` runs once per worker and reads each frame's number as a signal; `render.Video` draws through a `ui.Recorder` on the GPU, CPU where none runs, and encodes the frames |
+| `$MYGO/examples/chart-streaming`, `piano`, `effort-slider`, `blackhole`, `wind` (same `$MYGO`) | the tiers live: live data, a custom control, shader passes and canvases as shader inputs |
+| `$MYGO/docs/plugins/render.md` (same `$MYGO`) | videos of the UI without a window: a `render.Composition`'s `View` runs once per worker and reads each frame's number as a signal; `render.Video` draws through a `ui.Recorder` on the GPU, CPU where none runs, and encodes the frames |
 
-Version protocol at `../mygo-usage` § *What this version has*: read what you
+Version protocol at `../mygo-usage/SKILL.md` § *What this version has*: read what you
 use in the copy `go list -m -f '{{.Dir}}'` names.
 
 ## Reconcile in pixels
@@ -188,7 +188,7 @@ is false.
 
 ## Verify
 
-Build and test as `../mygo-usage` § *Verifying a change* says, then:
+Build and test as `../mygo-usage/SKILL.md` § *Verifying a change* says, then:
 
 - `go tool mygo vet .` names a `Draw` that reads a signal with `Get`;
   `Peek` plus `el.Repaint()` from an `Effect` or handler is the fix.
@@ -208,5 +208,5 @@ Build and test as `../mygo-usage` § *Verifying a change* says, then:
 
 Done when: every `Draw` is draw-only (no `Get`, no state write, no work
 started), the tier is named with tier 0 ruled out, frames are asked
-only while something moves, and the change's own interaction stays
-inside its frame budget.
+only while something moves, and `MYGO_FRAME_STATS=1` shows no frame over
+8 ms in the change's interaction.

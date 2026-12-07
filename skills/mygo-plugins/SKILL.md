@@ -1,6 +1,6 @@
 ---
 name: mygo-plugins
-description: MyGo's official plugins — fetch, WebSocket, sqlite and watch for pages; updater, terminal, glass, game, loading, sfsymbols, permissionflow, render and automation in Go — and writing one. Use when a page needs HTTP, a socket, a database or file watches, or native UI needs a terminal, glass, a game loop, loading, symbols, permissions, an update window, rendered video or automation.
+description: MyGo's official plugins for pages and native UI. Use when a page needs HTTP, a WebSocket, sqlite or file watches, or native UI needs an update window, a terminal, glass, a game loop, loading, symbols, permissions, rendered video or automation.
 license: MIT
 metadata:
   mygo: "1.0.0-beta.4"
@@ -9,53 +9,31 @@ metadata:
 # Plugins
 
 A plugin adds a feature in a Go package under `plugins/` the app registers
-with `mygo.Use(…)` before `App.Run`; the four web plugins below also have
-an npm half the frontend imports — the rest are all Go, for native UI and
-Go code, with no npm package; only updater among them registers with
-`mygo.Use`. Each plugin's page
-`$MYGO/docs/plugins/<name>.md`, where `MYGO=$(go list -m -f '{{.Dir}}'
-github.com/egoist/mygo)`, lists its options and per-platform notes: read
-the one you are about to register or `New` (version protocol at
-`../mygo-usage` § *What this version has*).
+with `mygo.Use(…)` before `App.Run`; the four web plugins in
+`references/packages.md` also have an npm half the frontend imports — the
+rest are all Go, for native UI and Go code, with no npm package; only
+updater among them registers with `mygo.Use`. Each plugin's page
+`$MYGO/docs/plugins/<name>.md` (`$MYGO` as `../mygo-usage/SKILL.md` defines it)
+lists its options and per-platform notes: read the one you are about to
+register or `New` (version protocol at `../mygo-usage/SKILL.md` § *What this version
+has*).
 
 ## Where the rest is
 
 | Material | Reached for |
 |---|---|
+| `references/packages.md` | the four web plugins and the nine all-Go packages, each with the rule that bites; read before `mygo.Use` or `New` |
 | `../mygo-web/SKILL.md` | page loading, trust, bindings, the generated client — what a web plugin's calls ride on |
 | `../mygo-desktop/SKILL.md` | permissionflow's guide UX in the desktop services, `mygo.Updater`'s signing keys and release sources |
 | `../mygo-components/SKILL.md` | widget choice; sfsymbols's SVG fallback in the icon row |
 | `../mygo-motion/SKILL.md`, `../mygo-drawing/SKILL.md` | render's retained frames (`ui.NewRecorder`, `Frame`), glass's and shaders' frame cost |
 | `../mygo-usage/SKILL.md` | the automation CLI in the verify loop, and the version protocol |
 
-## Web plugins — Go half plus an `@mygo-plugins/*` package
+## Choose a plugin
 
-| Need | Plugin | The rule that bites |
-|---|---|---|
-| HTTP from Go — no CORS, any header, body streams to the page, abort cancels in Go | `fetch` | Never assign it to `globalThis.fetch`: non-http(s) URLs (`mygo://`, `data:`, `blob:`) must fall through to the webview's; `mode`/`credentials`/`cache`/`integrity` are ignored; cookies are the Go `http.Client`'s `Jar`, never the webview's; `Allow` sees the first request and each redirect followed, after the client's `CheckRedirect` — a refused request or redirect rejects; a URL carrying credentials (`https://user:pass@host`) is rejected in the page, before Go sees it |
-| A WebSocket whose connections Go makes | `websocket` | Any header rides the opening handshake (`Authorization`, `Cookie`); the page's CSP `connect-src` does not apply; the client's `Timeout` and `CheckRedirect` are ignored; a fast server queues in Go past 1 MiB the page has unread, and a message over `MaxMessageSize` (64 MiB) fails the connection; `CloseTimeout` (5 s) bounds the page-close handshake |
-| A local database, without cgo | `sqlite` — since v0.9.0 a native module: Zig-built `sqlitecore`, bundled by `mygo dev`/`mygo build`, downloaded by `go run`/`go test` | `mygo.Use(sqlite.Plugin)` only for a page that imports the npm package — Go and native UI call `sqlite.Open` directly; files live under `PathUserData` (or `New(Options{Directory, BusyTimeout})`); absolute paths, `..`, symlinked databases and Windows device names are rejected; one statement per `execute`, `uintptr` parameters accepted, transactions only through `db.transaction` (`BEGIN IMMEDIATE`, rolls back as a whole); `ATTACH`/`DETACH`/`VACUUM INTO` are rejected, extensions cannot load; a connection belongs to its page and closes when it navigates away; a canceled context interrupts the statement and its lock wait |
-| Page-side file watches | `watch` | Pages watch roots **by name**, never by path, so bare `watch.Plugin` lets them watch nothing — name roots in `Roots` (must exist when `mygo.Use` runs) or grant at run time through `Resolve`; a batch is the diff since the last — a hint to re-read, not a changelog; 50 ms debounce; a removed root ends the iteration with a `remove` of `.` |
-
-Using one: `mygo.Use(fetch.New(fetch.Options{Client: …, Allow: …}), …)`
-before `App.Run`, and `bun add @mygo-plugins/<name>` in the frontend;
-`fetch` and `websocket` take an `http.Client` and an `Allow` function.
-Calling the npm half in an app that skips the Go half rejects with an
-error that says to call `mygo.Use`.
-
-## All-Go plugins — native UI and Go code
-
-| Need | Package | The rule that bites |
-|---|---|---|
-| A Sparkle-style update window | `plugins/updater` | Checks 10 s after launch, then daily (`Interval`); a version the user skipped stays skipped in background checks; choices live in `updater.json` under `PathUserData`, which `AutomaticChecks`, `AvailableVersion`, `LastCheck` and `OnChange` read; `updater.MenuItem()` goes after About; `updater.Plugin` or `updater.New(Options{Interval, DisableAutomaticChecks, Icon, Language, Strings})` draws the window in native UI — pre-1.0's `plugins/updater/native` and the window a web page drew are gone; built on `mygo.Updater`, whose signing and sources `../mygo-desktop` covers |
-| A terminal view | `plugins/terminal` | Ghostty's emulator is a native library the CLI puts into the app; the program starts when a view first shows it (or at 80×24 half a second after `New`); one view at a time; `Options.OnKey` sees a key before keybinds, the program and `ui.Shortcut` (Command keys on macOS still go to the app); `term.Close()` when the window closes |
-| Liquid Glass, scroll edges, backdrop blur | `plugins/glass` | Materials, not backgrounds: `.Material(glass.Glass{Tint, Interactive, Clarity, Native})` shows what painted under the element in the same window; `glass.NewGroup(Group{Radius})` and `.Pane(el)` merge at most 8 panes (`Merge` 0 means 24 DIPs; negative keeps apart); `ScrollEdge` (soft, or `Hard: true`) and `Blur{Radius, Mask}` are materials too; `Native` is macOS 26 glass under a web view only; Reduce Transparency draws opaque surfaces; on CPU a change under a pane redraws what the blur reaches; pre-1.0's `BuildMaterial`, `NativeGlass` and `Group.PaintMaterial` are now `.Material(glass.Glass{...})`/`Glass.AttachMaterial` |
-| A game loop, camera, gamepads | `plugins/game` | `game.View(g)` runs `Update`/`Draw` in an element (no context argument); fixed steps (`game.Rate`, 60/s, or a `Rate() int`) whatever the display; `Draw`'s `alpha` interpolates between the last two steps; `Camera.Transform` returns a `ui.Matrix` for `p.Transform`; pads read in one standard layout and `JustPressed` needs last frame's `State`; a backgrounded app on macOS reads no pad as pressed |
-| Loading indicators | `plugins/loading` | 29 indicators, `loading.All()` lists them for a picker; constructors take no context, and zero `Options` is loading.dev's default; one out of view asks no frames; Reduce Motion freezes it; `Options.Paused` is a `func() bool` (`Paused: idle.Get`) — name it with `Label` |
-| Apple's SF Symbols on macOS | `plugins/sfsymbols` | Drawn from the running system — `Symbol(name)` takes no context, `Image(name, px, col, opts)` returns `(ui.ImageSource, bool)`, `Names()` yields nothing on any other OS: keep an SVG `.Fallback` (see `../mygo-components`); painter sizes are 8–512 px; call `.Size` before `.Style`, and give `Image`'s result to `ui.Image` in a function (`ui.Image(func() ui.ImageSource { return src })`) |
-| The system's permissions | `plugins/permissionflow` | `Request` needs the Info.plist usage string (`macos.infoPlist` in the config) — without it macOS ends the app (`ErrUsageDescription`); call `Request`/`Wait`/`Guide` from a goroutine, not the main thread; Screen Recording's answer arrives only after a restart; `Allowed` folds in `ErrUnsupported` (the desktop row of `../mygo-desktop` carries the guide UX) |
-| Videos of native UI | `plugins/render` | `render.Composition` is a retained `ui` view: `View func(f render.Frame)` runs once per worker and its bindings read `f` (`Index`, `Interpolate`, `Spring`, `Sequence`), so what changes per frame is bound, not rebuilt; `Video`/`Frames`/`Images`/`Still` draw on the GPU, CPU where none runs (`../mygo-drawing`); `Options.Workers` (0 picks half the cores, up to 4, or 1 for a video without motion blur) draws frames at once, so a view that keeps state sets `Workers: 1`; `Video` neither redraws nor re-encodes a frame that shows the one before, unless `ConstantFrameRate`; a volume that changes with the frame is `render.AudioOptions.VolumeFunc`; `ui.Recorder` runs its view once and `Frame(at, fn)` changes state before the frame |
-| Another process drives the app — e2e tests, agents | `plugins/automation` | Opt-in twice: import it (a build tag keeps it to test builds, and release builds drop the inspector) and let `MYGO_AUTOMATION` name a socket; phones use `simctl`, an abstract socket or TCP; its `mygo-automation` CLI snapshots windows and acts by short ref, with `--settle` diffing what changed — `go install github.com/egoist/mygo/plugins/automation/cmd/mygo-automation`, and `mygo-automation skills` prints the version-matched guide |
+The four web plugins and the all-Go packages, each with its rule:
+`references/packages.md`. Read the plugin's page in the module copy before
+you register it or call `New`.
 
 ## Writing a plugin
 
@@ -71,9 +49,9 @@ mistakes show before the first window.
 
 ## Verify
 
-Build and test as `../mygo-usage` § *Verifying a change* says. A web plugin's
+Build and test as `../mygo-usage/SKILL.md` § *Verifying a change* says. A web plugin's
 npm half is checked by the frontend typecheck against the regenerated client
-(`../mygo-web`);
+(`../mygo-web/SKILL.md`);
 the tester cannot answer the browser side — drive it by hand or through
 the automation plugin. The all-Go plugins verify as their domain skills
 say: the widgets, motion and drawing skills for view material, the desktop

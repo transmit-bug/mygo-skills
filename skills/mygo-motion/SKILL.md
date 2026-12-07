@@ -16,20 +16,20 @@ animated value moves at paint time, followed only by the bindings that
 read it. Nothing draws while the window is out of sight.
 
 Scope: making a change move. Which widget carries the meaning is
-`../mygo-components`; painting beyond widgets is `../mygo-drawing`; build
-and test commands are `../mygo-usage` § *Verifying a change*.
+`../mygo-components/SKILL.md`; painting beyond widgets is `../mygo-drawing/SKILL.md`; build
+and test commands are `../mygo-usage/SKILL.md` § *Verifying a change*.
 
 ## Where the rest is
 
 | Material | Reached for |
 |---|---|
-| `$MYGO/docs/ui/motion.md`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | everything here in depth: gestures, staggering, frame loops, out-of-sight rules |
+| `$MYGO/docs/ui/motion.md` (`$MYGO` as `../mygo-usage/SKILL.md` defines it) | everything here in depth: gestures, staggering, frame loops, out-of-sight rules |
 | `$MYGO/docs/ui/transitions.md` | style transitions, layout-change motion, enter/exit, shared elements |
 | `$MYGO/docs/ui/transforms.md` | `s.Pose`/`s.X`/`s.Scale`/`s.Rotate`/`s.Skew`, 3D, `s.BackfaceHidden`, `ui.Transforms`, `ui.Matrix` |
 | `$MYGO/docs/ui/drawing.md` | `Draw`, `p.AnimationFrame()`, `p.RepaintAfter(d)`, `p.ReduceMotion()` |
-| `$MYGO/examples/timeline`, `$MYGO/examples/gallery` (same `MYGO`) | one playhead driving an intro; the Motion page — springs retargeted and thrown, keyframes, timelines, shared elements |
+| `$MYGO/examples/timeline`, `$MYGO/examples/gallery` (same `$MYGO`) | one playhead driving an intro; the Motion page — springs retargeted and thrown, keyframes, timelines, shared elements |
 
-Version protocol at `../mygo-usage` § *What this version has*: read what you
+Version protocol at `../mygo-usage/SKILL.md` § *What this version has*: read what you
 use in the copy `go list -m -f '{{.Dir}}'` names.
 
 ## Reconcile first
@@ -49,9 +49,8 @@ widget mistake:
 `Width` or `Height` only when named. A change of `s.ClipInset` wipes the
 element in or out; the zero `Animation` is `ui.Smooth`'s spring.
 
-Done when: every motion in the change names its mechanism — transition,
-animated value, live pose or opacity, keyframes, timeline, frame loop or
-gesture — and why none of the rows above covers it.
+Done when: every motion in the change names the mechanism it uses — a row
+above, or why none covers it.
 
 ## The timing table
 
@@ -200,7 +199,7 @@ moving. Motion computed by hand reads `p.ReduceMotion()` too.
 
 ## Testing
 
-Protocol and `ui.NewTester` at `../mygo-usage` § *Testing a view headless*;
+Protocol and `ui.NewTester` at `../mygo-usage/SKILL.md` § *Testing a view headless*;
 the two clocks apply in full. A tester's virtual clock starts at
 `time.Unix(1_000_000, 0)`; `tt.Advance(d)` moves it by `d`, runs the frames
 due on the way at their times, then runs a frame (so `d` + 16 ms in all), and

@@ -14,15 +14,15 @@ pages show in the system web view, windows of native UI draw with Metal
 (iOS) or OpenGL ES (Android). Native UI is 1.0's retained, signal-based
 engine on every platform: a view is `func()` and runs once, elements last
 while mounted, and properties follow signals. Scope: what differs on
-phones. Widget choice stays `../mygo-components` (the inventory reconciles
-the same); desktop services stay `../mygo-desktop`, minus what phones lack,
+phones. Widget choice stays `../mygo-components/SKILL.md` (the inventory reconciles
+the same); desktop services stay `../mygo-desktop/SKILL.md`, minus what phones lack,
 below.
 
 ## Where the rest is
 
 | Material | Reached for |
 |---|---|
-| `$MYGO/docs/mobile/`, where `MYGO=$(go list -m -f '{{.Dir}}' github.com/egoist/mygo)` | these pages in full: `README.md` (devices, dev loop, behaviour), `building.md` (signing, publishing, links, icons, extensions), `interface.md` (tabs, fingers, text, kit), `plugins.md` (device APIs, plugins, native code) |
+| `$MYGO/docs/mobile/` (`$MYGO` as `../mygo-usage/SKILL.md` defines it) | these pages in full: `README.md` (devices, dev loop, behaviour), `building.md` (signing, publishing, links, icons, extensions), `interface.md` (tabs, fingers, text, kit), `plugins.md` (device APIs, plugins, native code) |
 | `$MYGO/docs/native-modules.md` | Go interfaces implemented in Swift and Kotlin — the deep half of device code |
 | `$MYGO/docs/ui/` | the 1.0 model these pages assume: `views.md` (views run once, bindings), `data.md` (signals, stores, effects), `styling.md` (style attributes), `testing.md` (`ui.Tester`), `migration.md` (what 1.0 renamed or moved) |
 | `../mygo-plugins/SKILL.md` | the registration-frame rules a plugin's Go half follows |
@@ -30,11 +30,14 @@ below.
 
 General 1.0 `ui` changes (style attributes, signals, `s.BreakAll`,
 menu styling, `Context.ShapeRichText`, video keyframes) belong to those
-UI pages and `../mygo-components`; page APIs (`Page.Eval`,
-`PageOptions.ZoomControl`) are `../mygo-web`'s. This file carries the
+UI pages and `../mygo-components/SKILL.md`; page APIs (`Page.Eval`,
+`PageOptions.ZoomControl`) are `../mygo-web/SKILL.md`'s. This file carries the
 phone deltas.
 
 ## Build, run, publish
+
+`mygo` below is `go tool mygo` in a native-UI project, or the CLI from the
+project's scripts in a web-frontend project.
 
 ```sh
 mygo doctor                    # what a phone target is missing, and how to get it
@@ -237,7 +240,7 @@ shows.
 On iPad a window can be a scene of its own beside the app's others:
 `"ios": {"multipleWindows": true}` in the config and `OwnScene: true` on
 the window. Pictures from the network take `ui/netimage.Image`
-(`../mygo-components`), which caches on disk and shows offline; it loads
+(`../mygo-components/SKILL.md`), which caches on disk and shows offline; it loads
 the URL it was made with, so key it by the URL.
 
 ## Device APIs and plugins
@@ -292,7 +295,7 @@ A plugin can also bring Swift and Kotlin that Go calls with JSON
 and `ui.WebView` places it under the content, as `plugins/videoplayer`
 does. Both are `$MYGO/docs/mobile/plugins.md` and
 `$MYGO/docs/native-modules.md`'s to detail; desktop native modules are
-`../mygo-desktop`.
+`../mygo-desktop/SKILL.md`.
 
 C reaches phones in a native module (Kotlin builds it with CMake and the
 NDK, Swift takes C targets or a binary framework). A C library linked
@@ -362,11 +365,11 @@ four-finger tap opens the inspector in a development build.
 
 ## Verify
 
-Build and test as `../mygo-usage` § *Verifying a change* says. The tester
+Build and test as `../mygo-usage/SKILL.md` § *Verifying a change* says. The tester
 proves views, fingers, text and frame cost; it does not prove store signing,
 a real device's permissions prompt, or the stores' review rules — report
 those as unverified for a human with the credentials. Done when: `mygo build`
 for each target succeeds, the tests pass on the platform they target, and
-every phone-lacked service the change touched was caught by the behaviour
-list above, not by a runtime nil. The version protocol, including which
-release `go.mod` pins, is `../mygo-usage` § *What this version has*.
+each service the change calls is supported on every target the app ships,
+or guarded by `ErrUnsupported` and named in the handoff. The version protocol, including which
+release `go.mod` pins, is `../mygo-usage/SKILL.md` § *What this version has*.
